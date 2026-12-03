@@ -48,7 +48,8 @@ section.shots h2 { text-align: center; font-size: 1.6em; margin: 0 0 20px; }
 .shots-mobile { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; }
 .shots-mobile figure { margin: 0; text-align: center; }
 .shots-mobile img { display: block; height: 520px; width: auto; border-radius: 22px; border: 1px solid var(--line); }
-.shots-mobile figcaption { color: var(--muted); font-size: .9em; margin-top: 6px; max-width: 240px; }
+.shots-mobile figcaption { color: var(--muted); font-size: .9em; margin: 6px auto 0; max-width: 240px; }
+.shots-mobile .tablet figcaption { max-width: 380px; }
 
 section.privacy-note { padding: 28px 0 8px; }
 section.privacy-note .card { text-align: center; }
