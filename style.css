@@ -74,4 +74,7 @@ footer a { color: var(--muted); }
   .shots-mobile .tablet img { width: 100%; border-radius: 16px; }
   .shots-mobile figcaption, .shots-mobile .tablet figcaption { max-width: none; }
   header.top nav { gap: 12px; }
+  header.top .brand { white-space: nowrap; }
+  /* Datenschutz/Impressum stehen auch in der Fußzeile – oben nur der Sprachknopf. */
+  header.top nav a:not(.lang-switch) { display: none; }
 }
