@@ -8,6 +8,7 @@
 <style>
 :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --bg:#fff; --line:#d2d2d7; --accent:#c8641e; }
 @media (prefers-color-scheme: dark) { :root { --fg:#f5f5f7; --muted:#a1a1a6; --bg:#1c1c1e; --line:#3a3a3c; --accent:#f0923c; } }
+*, *::before, *::after { box-sizing:border-box; }
 body { margin:0; font:16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color:var(--fg); background:var(--bg); }
 main { max-width:760px; margin:0 auto; padding:24px 20px 64px; }
 nav { display:flex; flex-wrap:wrap; gap:8px 18px; padding:14px 0 18px; border-bottom:1px solid var(--line); }
@@ -49,7 +50,7 @@ td { overflow-wrap:anywhere; }
 <li><strong>Deine Daten gehören dir.</strong> Sie liegen auf deinen Geräten und – wenn der iCloud-Abgleich eingeschaltet ist – in <strong>deiner privaten iCloud</strong>. Ich als Entwickler habe darauf keinen Zugriff.</li>
 <li>Es gibt kein Konto, keinen Server von Apron Control, keine Werbung und keine Nutzungsanalyse.</li>
 <li>Sonst geht nur etwas ins Netz, wenn du es selbst auslöst: ein Kennzeichen an adsbdb.com, ein Datei-Download der Referenzdaten von GitHub (nur Mac) und Kartenmaterial von Apple Karten.</li>
-<li>Den Standort fragt die iPhone-/iPad-App nur ab, wenn du „Standort verwenden" antippst, einmalig und ohne ihn zu speichern.</li>
+<li>Den Standort fragt die iPhone-/iPad-App nur ab, wenn du „Standort verwenden“ antippst, einmalig und ohne ihn zu speichern.</li>
 </ul>
 <h2>2. Verantwortlicher</h2>
 <p>Christian Müller<br>
@@ -61,7 +62,7 @@ E-Mail: <a href="mailto:support@apron-control.com">support@apron-control.com</a>
 <h3>3.1 Deine Inhalte</h3>
 <p>Flugzeuge (Kennzeichen, Typ, Airline, Seriennummer), Sichtungen (Zeitpunkt, Ort, Notiz), Flüge, Aufnahmeorte (auch eigene, mit Koordinaten), Landebahnen, Frequenzen, Flags, eigene Felder und die Angaben zu deinen Fotos liegen in einer Datenbank auf deinem Gerät und – bei eingeschaltetem Abgleich – in deiner privaten iCloud (siehe 3.2). <strong>Ich erhalte diese Daten nicht</strong> und kann sie nicht einsehen. Du bestimmst allein, ob du eine Datenbank exportierst und wem du sie gibst (siehe 3.8).</p>
 <h3>3.2 iCloud-Abgleich</h3>
-<p>Damit Mac, iPhone und iPad denselben Stand haben, gleicht die App deine Inhalte aus 3.1 über die <strong>private Datenbank deines iCloud-Kontos</strong> ab (Apple CloudKit). Der Abgleich ist eingeschaltet, wenn du an deinem Gerät mit iCloud angemeldet bist, und lässt sich in den Einstellungen der App unter „iCloud-Abgleich" jederzeit ausschalten. Die App funktioniert auch ohne iCloud.</p>
+<p>Damit Mac, iPhone und iPad denselben Stand haben, gleicht die App deine Inhalte aus 3.1 über die <strong>private Datenbank deines iCloud-Kontos</strong> ab (Apple CloudKit). Der Abgleich ist eingeschaltet, wenn du an deinem Gerät mit iCloud angemeldet bist, und lässt sich in den Einstellungen der App unter „iCloud-Abgleich“ jederzeit ausschalten. Die App funktioniert auch ohne iCloud.</p>
 <ul>
 <li>Übertragen werden deine Inhalte aus 3.1, bei Fotos nur die <strong>Angaben</strong> dazu (Dateiname und Speicherort auf dem Mac, Aufnahmedaten, Zuordnungen zu Flugzeug, Ort, Flug). <strong>Die Bilddateien selbst werden nicht hochgeladen.</strong></li>
 <li>Die Daten liegen in deinem iCloud-Konto bei Apple. <strong>Nur du</strong> hast darüber Zugriff; ich als Entwickler kann sie weder lesen noch auswerten. Apple verarbeitet sie in eigener Verantwortung nach den iCloud-Bedingungen und der Datenschutzrichtlinie von Apple; Apple überträgt und speichert sie verschlüsselt.</li>
@@ -71,22 +72,22 @@ E-Mail: <a href="mailto:support@apron-control.com">support@apron-control.com</a>
 <h3>3.3 Fotos (nur Mac)</h3>
 <p>Die Mac-App merkt sich nur den <strong>Speicherort</strong> deiner Foto-Dateien und liest bei Bedarf die eingebetteten Aufnahmedaten (EXIF: Kamera, Objektiv, Aufnahmezeit und Ähnliches). Die Bilder werden ausschließlich auf deinem Mac verarbeitet und nicht hochgeladen. Auf den Ordner greift die App nur zu, den du ihr ausdrücklich freigibst.</p>
 <h3>3.4 Standort (nur iPhone und iPad)</h3>
-<p>Wenn du „Standort verwenden" oder „Aktuellen Standort übernehmen" antippst, fragt iOS dich um Erlaubnis. Danach ermittelt die App <strong>einmalig</strong> deinen ungefähren Standort, um Flugplätze in der Nähe vorzuschlagen oder die Koordinate eines von dir angelegten Ortes zu füllen. Die Suche läuft vollständig auf dem Gerät. Der Standort wird <strong>nicht</strong> auf einem Server gespeichert und nicht weitergegeben. Übernimmst du ihn als Koordinate eines eigenen Ortes, wird nur diese Koordinate in deiner Datenbank gespeichert (und mit ihr abgeglichen, siehe 3.2).<br>
-Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den iOS-Einstellungen unter „Datenschutz &amp; Sicherheit → Ortungsdienste" widerrufen.</p>
+<p>Wenn du „Standort verwenden“ oder „Aktuellen Standort übernehmen“ antippst, fragt iOS dich um Erlaubnis. Danach ermittelt die App <strong>einmalig</strong> deinen ungefähren Standort, um Flugplätze in der Nähe vorzuschlagen oder die Koordinate eines von dir angelegten Ortes zu füllen. Die Suche läuft vollständig auf dem Gerät. Der Standort wird <strong>nicht</strong> auf einem Server gespeichert und nicht weitergegeben. Übernimmst du ihn als Koordinate eines eigenen Ortes, wird nur diese Koordinate in deiner Datenbank gespeichert (und mit ihr abgeglichen, siehe 3.2).<br>
+Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den iOS-Einstellungen unter „Datenschutz &amp; Sicherheit → Ortungsdienste“ widerrufen.</p>
 <h3>3.5 Online-Abfragen, die du auslöst</h3>
 <div class="table"><table><thead><tr><th>Funktion</th><th>Wohin</th><th>Was wird übertragen</th><th>Wann</th></tr></thead><tbody>
-<tr><td data-label="Funktion">„Online ergänzen" / „Typen online ergänzen" / „Flugzeugdaten anreichern"</td><td data-label="Wohin">adsbdb.com</td><td data-label="Was wird übertragen">das <strong>Kennzeichen</strong> des Flugzeugs; technisch sieht der Dienst deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Funktion startest</td></tr>
-<tr><td data-label="Funktion">„Referenzdaten aktualisieren" (nur Mac)</td><td data-label="Wohin">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="Was wird übertragen">ein Datei-Download; technisch sieht GitHub deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Aktualisierung startest</td></tr>
+<tr><td data-label="Funktion">„Online ergänzen“ / „Typen online ergänzen“ / „Flugzeugdaten anreichern“</td><td data-label="Wohin">adsbdb.com</td><td data-label="Was wird übertragen">das <strong>Kennzeichen</strong> des Flugzeugs; technisch sieht der Dienst deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Funktion startest</td></tr>
+<tr><td data-label="Funktion">„Referenzdaten aktualisieren“ (nur Mac)</td><td data-label="Wohin">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="Was wird übertragen">ein Datei-Download; technisch sieht GitHub deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Aktualisierung startest</td></tr>
 <tr><td data-label="Funktion">Karten (Ortsdetails, Kartenseite)</td><td data-label="Wohin">Apple Karten (MapKit)</td><td data-label="Was wird übertragen">Kartenausschnitt für die Darstellung; es gelten die Datenschutzbestimmungen von Apple</td><td data-label="Wann">wenn eine Karte angezeigt wird</td></tr>
 </tbody></table></div>
 <p>Die genannten Dienste verarbeiten Daten <strong>in eigener Verantwortung</strong>; für sie gelten deren eigene Datenschutzbestimmungen. Rechtsgrundlage für die von dir ausgelösten Abfragen ist die Bereitstellung der von dir gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO).<br>
 Bereits abgefragte Kennzeichen werden in deiner Datenbank zwischengespeichert, damit sie nicht erneut abgefragt werden.</p>
 <h3>3.6 Feedback per E-Mail</h3>
-<p>„Feedback senden" öffnet dein Mail-Programm mit einer vorbereiteten Nachricht. Darin stehen die App-Version, die iOS-Version und der Gerätetyp (zum Beispiel „iPhone"). Du kannst den Text vor dem Senden ändern. Ich verwende deine Nachricht nur, um sie zu beantworten und die App zu verbessern, und lösche sie, sobald sie erledigt ist (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>„Feedback senden“ öffnet dein Mail-Programm mit einer vorbereiteten Nachricht. Darin stehen die App-Version, die iOS-Version und der Gerätetyp (zum Beispiel „iPhone“). Du kannst den Text vor dem Senden ändern. Ich verwende deine Nachricht nur, um sie zu beantworten und die App zu verbessern, und lösche sie, sobald sie erledigt ist (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h3>3.7 TestFlight und App Store</h3>
 <p>Wenn du die App über TestFlight oder den App Store beziehst, verarbeitet <strong>Apple</strong> die dafür nötigen Daten in eigener Verantwortung. Als Entwickler kann ich von Apple zusammengefasste Informationen sowie – wenn du zugestimmt hast – Absturzberichte und Tester-Rückmeldungen (bei TestFlight mit deiner E-Mail-Adresse als Tester) erhalten.</p>
 <h3>3.8 Weitergabe von Datenbanken</h3>
-<p>Mit „Datenbank exportieren" erzeugst du eine Datei, die <strong>alle</strong> deine Flugzeuge, Sichtungen, Flüge und Orte enthält. Was du damit machst (AirDrop, Dateien, Mail), entscheidest du. Beachte, dass die Datei auch Notizen und eigene Orte enthält.</p>
+<p>Mit „Datenbank exportieren“ erzeugst du eine Datei, die <strong>alle</strong> deine Flugzeuge, Sichtungen, Flüge und Orte enthält. Was du damit machst (AirDrop, Dateien, Mail), entscheidest du. Beachte, dass die Datei auch Notizen und eigene Orte enthält.</p>
 <h3>3.9 Diese Webseite</h3>
 <p>Die Webseite von Apron Control wird von <strong>GitHub Pages</strong> (GitHub Inc., USA) ausgeliefert. Beim Aufruf verarbeitet GitHub technisch nötige Daten wie deine <strong>IP-Adresse</strong>, Zeitpunkt und aufgerufene Seite, um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO); es gilt die Datenschutzerklärung von GitHub. Die Seite setzt <strong>keine Cookies</strong>, lädt keine Schriften oder Skripte von Dritten und verwendet keine Analyse-Werkzeuge. Ich selbst erhalte keine Zugriffsdaten.</p>
 <h2>4. Was nicht passiert</h2>
