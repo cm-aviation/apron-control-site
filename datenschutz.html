@@ -21,6 +21,17 @@ a { color:var(--accent); }
 table { border-collapse:collapse; width:100%; font-size:.92em; }
 th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
 footer { color:var(--muted); font-size:.85em; padding-top:20px; }
+td { overflow-wrap:anywhere; }
+/* Schmale Bildschirme: jede Tabellenzeile als Karte, Spaltenname vor dem Wert. */
+@media (max-width: 600px) {
+  .table { overflow-x:visible; }
+  table, tbody, tr, td { display:block; width:100%; }
+  thead { display:none; }
+  tr { border:1px solid var(--line); border-radius:12px; padding:6px 12px; margin:0 0 12px; }
+  td { border:none; padding:5px 0; }
+  td + td { border-top:1px solid var(--line); }
+  td::before { content:attr(data-label); display:block; font-size:.8em; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+}
 </style>
 </head>
 <body>
@@ -64,9 +75,9 @@ E-Mail: <a href="mailto:support@apron-control.com">support@apron-control.com</a>
 Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit in den iOS-Einstellungen unter „Datenschutz &amp; Sicherheit → Ortungsdienste" widerrufen.</p>
 <h3>3.5 Online-Abfragen, die du auslöst</h3>
 <div class="table"><table><thead><tr><th>Funktion</th><th>Wohin</th><th>Was wird übertragen</th><th>Wann</th></tr></thead><tbody>
-<tr><td>„Online ergänzen" / „Typen online ergänzen" / „Flugzeugdaten anreichern"</td><td>adsbdb.com</td><td>das <strong>Kennzeichen</strong> des Flugzeugs; technisch sieht der Dienst deine <strong>IP-Adresse</strong></td><td>nur wenn du die Funktion startest</td></tr>
-<tr><td>„Referenzdaten aktualisieren" (nur Mac)</td><td>GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td>ein Datei-Download; technisch sieht GitHub deine <strong>IP-Adresse</strong></td><td>nur wenn du die Aktualisierung startest</td></tr>
-<tr><td>Karten (Ortsdetails, Kartenseite)</td><td>Apple Karten (MapKit)</td><td>Kartenausschnitt für die Darstellung; es gelten die Datenschutzbestimmungen von Apple</td><td>wenn eine Karte angezeigt wird</td></tr>
+<tr><td data-label="Funktion">„Online ergänzen" / „Typen online ergänzen" / „Flugzeugdaten anreichern"</td><td data-label="Wohin">adsbdb.com</td><td data-label="Was wird übertragen">das <strong>Kennzeichen</strong> des Flugzeugs; technisch sieht der Dienst deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Funktion startest</td></tr>
+<tr><td data-label="Funktion">„Referenzdaten aktualisieren" (nur Mac)</td><td data-label="Wohin">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="Was wird übertragen">ein Datei-Download; technisch sieht GitHub deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Aktualisierung startest</td></tr>
+<tr><td data-label="Funktion">Karten (Ortsdetails, Kartenseite)</td><td data-label="Wohin">Apple Karten (MapKit)</td><td data-label="Was wird übertragen">Kartenausschnitt für die Darstellung; es gelten die Datenschutzbestimmungen von Apple</td><td data-label="Wann">wenn eine Karte angezeigt wird</td></tr>
 </tbody></table></div>
 <p>Die genannten Dienste verarbeiten Daten <strong>in eigener Verantwortung</strong>; für sie gelten deren eigene Datenschutzbestimmungen. Rechtsgrundlage für die von dir ausgelösten Abfragen ist die Bereitstellung der von dir gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO).<br>
 Bereits abgefragte Kennzeichen werden in deiner Datenbank zwischengespeichert, damit sie nicht erneut abgefragt werden.</p>
@@ -137,9 +148,9 @@ Email: <a href="mailto:support@apron-control.com">support@apron-control.com</a><
 Legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time in iOS Settings under “Privacy &amp; Security → Location Services”.</p>
 <h3>3.5 Online requests you trigger</h3>
 <div class="table"><table><thead><tr><th>Feature</th><th>Where to</th><th>What is transmitted</th><th>When</th></tr></thead><tbody>
-<tr><td>“Complete online” / “Complete types online” / “Enrich aircraft data”</td><td>adsbdb.com</td><td>the aircraft’s <strong>registration</strong>; technically the service sees your <strong>IP address</strong></td><td>only when you start the feature</td></tr>
-<tr><td>“Update reference data” (Mac only)</td><td>GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td>a file download; technically GitHub sees your <strong>IP address</strong></td><td>only when you start the update</td></tr>
-<tr><td>Maps (place details, map page)</td><td>Apple Maps (MapKit)</td><td>the map area for display; Apple’s privacy terms apply</td><td>whenever a map is shown</td></tr>
+<tr><td data-label="Feature">“Complete online” / “Complete types online” / “Enrich aircraft data”</td><td data-label="Where to">adsbdb.com</td><td data-label="What is transmitted">the aircraft’s <strong>registration</strong>; technically the service sees your <strong>IP address</strong></td><td data-label="When">only when you start the feature</td></tr>
+<tr><td data-label="Feature">“Update reference data” (Mac only)</td><td data-label="Where to">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="What is transmitted">a file download; technically GitHub sees your <strong>IP address</strong></td><td data-label="When">only when you start the update</td></tr>
+<tr><td data-label="Feature">Maps (place details, map page)</td><td data-label="Where to">Apple Maps (MapKit)</td><td data-label="What is transmitted">the map area for display; Apple’s privacy terms apply</td><td data-label="When">whenever a map is shown</td></tr>
 </tbody></table></div>
 <p>These services process data <strong>under their own responsibility</strong>; their own privacy terms apply. The legal basis for requests you trigger is providing the feature you chose (Art. 6(1)(b) GDPR).<br>
 Registrations that have already been looked up are cached in your database so they are not requested again.</p>
