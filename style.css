@@ -21,6 +21,11 @@ header.top .brand img { width: 28px; height: 28px; border-radius: 7px; }
 header.top nav { display: flex; gap: 18px; font-size: .92em; }
 header.top nav a { text-decoration: none; color: var(--muted); }
 header.top nav a:hover, header.top nav a[aria-current] { color: var(--fg); }
+header.top nav { align-items: center; }
+header.top nav a.lang-switch { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border: 1.5px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 600; }
+header.top nav a.lang-switch:hover { background: var(--accent-soft); color: var(--accent); }
+header.top nav a.lang-switch .globe { flex: none; }
 
 .hero { text-align: center; padding: 64px 0 40px; }
 .hero img.icon { width: 132px; height: 132px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
