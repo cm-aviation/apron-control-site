@@ -43,7 +43,7 @@ td { overflow-wrap:anywhere; }
 <a href="#en" lang="en">Privacy Policy</a><a href="#legal-notice" lang="en">Legal notice</a>
 </nav>
 <section id="de" lang="de"><h1>Datenschutzerklärung – Apron Control</h1>
-<p><strong>Stand:</strong> 8. Dezember 2026</p>
+<p><strong>Stand:</strong> 9. Dezember 2026</p>
 <h2>1. Kurz gesagt</h2>
 <ul>
 <li>Apron Control ist eine App zum Verwalten von Flugzeug-Sichtungen, Fotos, Flügen und Orten für Mac, iPhone und iPad.</li>
@@ -64,7 +64,8 @@ E-Mail: <a href="mailto:support@apron-control.com">support@apron-control.com</a>
 <h3>3.2 iCloud-Abgleich</h3>
 <p>Damit Mac, iPhone und iPad denselben Stand haben, gleicht die App deine Inhalte aus 3.1 über die <strong>private Datenbank deines iCloud-Kontos</strong> ab (Apple CloudKit). Der Abgleich ist eingeschaltet, wenn du an deinem Gerät mit iCloud angemeldet bist, und lässt sich in den Einstellungen der App unter „iCloud-Abgleich“ jederzeit ausschalten. Die App funktioniert auch ohne iCloud.</p>
 <ul>
-<li>Übertragen werden deine Inhalte aus 3.1, bei Fotos nur die <strong>Angaben</strong> dazu (Dateiname und Speicherort auf dem Mac, Aufnahmedaten, Zuordnungen zu Flugzeug, Ort, Flug). <strong>Die Bilddateien selbst werden nicht hochgeladen.</strong></li>
+<li>Übertragen werden deine Inhalte aus 3.1, bei Fotos die <strong>Angaben</strong> dazu (Dateiname und Speicherort auf dem Mac, Aufnahmedaten, Zuordnungen zu Flugzeug, Ort, Flug). <strong>Die Originaldateien werden nicht hochgeladen.</strong></li>
+<li><strong>Vorschaubilder:</strong> Damit iPhone und iPad deine Fotos zeigen können, legt die Mac-App je Motiv ein <strong>kleines Vorschaubild</strong> (800 Pixel, etwa 30 KB) in derselben privaten iCloud-Datenbank ab. iPhone und iPad laden es nur, wenn du es dir ansiehst, und behalten es in einem Zwischenspeicher mit einstellbarer Größe. Du kannst das am Mac unter „Einstellungen → iCloud-Abgleich → Vorschaubilder für iPhone/iPad abgleichen“ ausschalten; gelöschte Fotos verlieren auch ihr Vorschaubild.</li>
 <li>Die Daten liegen in deinem iCloud-Konto bei Apple. <strong>Nur du</strong> hast darüber Zugriff; ich als Entwickler kann sie weder lesen noch auswerten. Apple verarbeitet sie in eigener Verantwortung nach den iCloud-Bedingungen und der Datenschutzrichtlinie von Apple; Apple überträgt und speichert sie verschlüsselt.</li>
 <li>Die in iCloud gespeicherten Daten kannst du in den Einstellungen deines Geräts löschen (iPhone/iPad: Einstellungen → [dein Name] → iCloud → Speicher verwalten; Mac: Systemeinstellungen → [dein Name] → iCloud → Verwalten).</li>
 </ul>
@@ -80,6 +81,7 @@ Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst s
 <tr><td data-label="Funktion">„Referenzdaten aktualisieren“ (nur Mac)</td><td data-label="Wohin">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="Was wird übertragen">ein Datei-Download; technisch sieht GitHub deine <strong>IP-Adresse</strong></td><td data-label="Wann">nur wenn du die Aktualisierung startest</td></tr>
 <tr><td data-label="Funktion">Karten (Ortsdetails, Kartenseite)</td><td data-label="Wohin">Apple Karten (MapKit)</td><td data-label="Was wird übertragen">Kartenausschnitt für die Darstellung; es gelten die Datenschutzbestimmungen von Apple</td><td data-label="Wann">wenn eine Karte angezeigt wird</td></tr>
 <tr><td data-label="Funktion">Wetter (Ortsdetails)</td><td data-label="Wohin">aviationweather.gov (NOAA, Wetterdienst der USA)</td><td data-label="Was wird übertragen">der <strong>ICAO-Code</strong> des Flughafens bzw. – für Plätze ohne eigene Wetterstation – ein Suchbereich um die <strong>Koordinaten des Ortes</strong>; technisch sieht der Dienst deine <strong>IP-Adresse</strong></td><td data-label="Wann">wenn du die Detailseite eines Ortes öffnest (höchstens alle 10 Minuten je Ort)</td></tr>
+<tr><td data-label="Funktion">NOTAMs (Ortsdetails)</td><td data-label="Wohin">notam.apron-control.com (eigener Zwischenspeicher der FAA-Daten bei Amazon Web Services, Auslieferung über AWS CloudFront)</td><td data-label="Was wird übertragen">der <strong>ICAO-Code</strong> des Flughafens; technisch sehen AWS und CloudFront deine <strong>IP-Adresse</strong>. Zugriffsprotokolle sind ausgeschaltet; ich speichere keine Abrufe.</td><td data-label="Wann">wenn du einen Ort mit ICAO-Code öffnest (höchstens alle 10 Minuten je Ort)</td></tr>
 </tbody></table></div>
 <p>Die genannten Dienste verarbeiten Daten <strong>in eigener Verantwortung</strong>; für sie gelten deren eigene Datenschutzbestimmungen. Rechtsgrundlage für die von dir ausgelösten Abfragen ist die Bereitstellung der von dir gewählten Funktion (Art. 6 Abs. 1 lit. b DSGVO).<br>
 Bereits abgefragte Kennzeichen werden in deiner Datenbank zwischengespeichert, damit sie nicht erneut abgefragt werden.</p>
@@ -117,7 +119,7 @@ Deutschland</p>
 <p>Apron Control ist eine kostenlose, privat entwickelte App. Für Inhalte externer Links (z. B. adsbdb.com, OurAirports) sind ausschließlich deren Betreiber verantwortlich.</p>
 </section>
 <section id="en" lang="en"><h1>Privacy Policy – Apron Control</h1>
-<p><strong>Last updated:</strong> 8 December 2026</p>
+<p><strong>Last updated:</strong> 9 December 2026</p>
 <h2>1. In short</h2>
 <ul>
 <li>Apron Control is an app for managing aircraft sightings, photos, flights and places on Mac, iPhone and iPad.</li>
@@ -138,7 +140,8 @@ Email: <a href="mailto:support@apron-control.com">support@apron-control.com</a><
 <h3>3.2 iCloud sync</h3>
 <p>To keep Mac, iPhone and iPad up to date, the app syncs your content from 3.1 through the <strong>private database of your iCloud account</strong> (Apple CloudKit). Sync is on when you are signed in to iCloud on your device and can be turned off at any time in the app’s settings under “iCloud sync”. The app also works without iCloud.</p>
 <ul>
-<li>Your content from 3.1 is transferred; for photos only the <strong>details</strong> (file name and location on the Mac, capture data, links to aircraft, place, flight). <strong>The image files themselves are not uploaded.</strong></li>
+<li>Your content from 3.1 is transferred; for photos the <strong>details</strong> (file name and location on the Mac, capture data, links to aircraft, place, flight). <strong>The original files are not uploaded.</strong></li>
+<li><strong>Previews:</strong> So that iPhone and iPad can show your photos, the Mac app stores one <strong>small preview</strong> per shot (800 pixels, about 30 KB) in the same private iCloud database. iPhone and iPad only download it when you view it and keep it in a cache whose size you can choose. You can turn this off on the Mac under “Settings → iCloud Sync → Sync previews to iPhone/iPad”; deleted photos lose their preview as well.</li>
 <li>The data is stored in your iCloud account at Apple. <strong>Only you</strong> have access to it; as the developer I can neither read nor analyse it. Apple processes it under its own responsibility according to the iCloud terms and Apple’s privacy policy; Apple transfers and stores it encrypted.</li>
 <li>You can delete the data stored in iCloud in your device settings (iPhone/iPad: Settings → [your name] → iCloud → Manage Storage; Mac: System Settings → [your name] → iCloud → Manage).</li>
 </ul>
@@ -154,6 +157,7 @@ Legal basis is your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time
 <tr><td data-label="Feature">“Update reference data” (Mac only)</td><td data-label="Where to">GitHub (davidmegginson.github.io, raw.githubusercontent.com)</td><td data-label="What is transmitted">a file download; technically GitHub sees your <strong>IP address</strong></td><td data-label="When">only when you start the update</td></tr>
 <tr><td data-label="Feature">Maps (place details, map page)</td><td data-label="Where to">Apple Maps (MapKit)</td><td data-label="What is transmitted">the map area for display; Apple’s privacy terms apply</td><td data-label="When">whenever a map is shown</td></tr>
 <tr><td data-label="Feature">Weather (place details)</td><td data-label="Where to">aviationweather.gov (NOAA, the US weather service)</td><td data-label="What is transmitted">the airport’s <strong>ICAO code</strong> or – for places without their own weather station – a search area around the <strong>place’s coordinates</strong>; technically the service sees your <strong>IP address</strong></td><td data-label="When">when you open a place’s detail page (at most every 10 minutes per place)</td></tr>
+<tr><td data-label="Feature">NOTAMs (place details)</td><td data-label="Where to">notam.apron-control.com (my own cache of the FAA data on Amazon Web Services, delivered via AWS CloudFront)</td><td data-label="What is transmitted">the airport’s <strong>ICAO code</strong>; technically AWS and CloudFront see your <strong>IP address</strong>. Access logs are switched off; I do not store requests.</td><td data-label="When">when you open a place with an ICAO code (at most every 10 minutes per place)</td></tr>
 </tbody></table></div>
 <p>These services process data <strong>under their own responsibility</strong>; their own privacy terms apply. The legal basis for requests you trigger is providing the feature you chose (Art. 6(1)(b) GDPR).<br>
 Registrations that have already been looked up are cached in your database so they are not requested again.</p>
